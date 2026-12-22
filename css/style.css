@@ -277,6 +277,244 @@ p {
   }
 }
 
+.clinic,
+.about {
+  width: min(var(--container-width), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.clinic {
+  margin-top: 1.45rem;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(16px, 1fr) auto minmax(16px, 1fr);
+  align-items: center;
+  column-gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.section-heading::before,
+.section-heading::after {
+  height: 1px;
+  background: var(--color-primary);
+  content: "";
+  opacity: 0.48;
+}
+
+.section-heading .section-title {
+  font-size: clamp(1.55rem, 6vw, 2.2rem);
+}
+
+.section-heading__description {
+  grid-column: 1 / -1;
+  margin-top: 0.15rem;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+}
+
+.clinic__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.clinic__image {
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  max-height: 250px;
+  aspect-ratio: 1.35;
+  border-radius: 42px 12px 42px 12px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.clinic__details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.1rem;
+}
+
+.clinic__address,
+.clinic__hours {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--color-text);
+  font-size: 0.57rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.clinic__detail-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  object-fit: contain;
+}
+
+.clinic__map-link {
+  width: 100%;
+  min-height: 32px;
+  gap: 0.25rem;
+  padding: 0.5rem 0.35rem;
+  font-size: 0.56rem;
+  white-space: nowrap;
+}
+
+.clinic__map-link .button__icon {
+  width: 13px;
+  height: 13px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.about__content {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin-bottom: 0.25rem;
+  color: var(--color-primary-hover);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.about__content .section-title {
+  font-size: clamp(1.35rem, 5.2vw, 2.3rem);
+  line-height: 1.02;
+}
+
+.about__description {
+  margin-top: 0.45rem;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  line-height: 1.45;
+}
+
+.about__link {
+  min-height: 32px;
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.58rem;
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  min-height: 145px;
+  max-height: 270px;
+  aspect-ratio: 1.05;
+  border-radius: 55px 14px 55px 14px;
+  object-fit: cover;
+  object-position: 54% center;
+}
+
+@media (min-width: 760px) {
+  .clinic {
+    margin-top: 2rem;
+  }
+
+  .section-heading {
+    column-gap: 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .section-heading__description {
+    font-size: 0.82rem;
+  }
+
+  .clinic__content {
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding: 0.8rem;
+  }
+
+  .clinic__image {
+    min-height: 230px;
+    border-radius: 60px 18px 60px 18px;
+  }
+
+  .clinic__details {
+    gap: 1.15rem;
+    padding: 0.8rem 1rem 0.8rem 0;
+  }
+
+  .clinic__address,
+  .clinic__hours {
+    gap: 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .clinic__detail-icon {
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
+  }
+
+  .clinic__map-link {
+    min-height: 42px;
+    font-size: 0.76rem;
+  }
+
+  .clinic__map-link .button__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    margin-top: 1.5rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .about__content .section-title {
+    max-width: 18ch;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+  }
+
+  .about__description {
+    max-width: 48ch;
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .about__link {
+    min-height: 40px;
+    margin-top: 1rem;
+    padding-inline: 1.15rem;
+    font-size: 0.72rem;
+  }
+
+  .about__image {
+    min-height: 250px;
+    aspect-ratio: 1.72;
+    border-radius: 68px 18px 68px 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
