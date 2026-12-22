@@ -2,7 +2,7 @@
 
 Landing page de alta conversão desenvolvida para clínicas de estética e harmonização facial. O projeto foi construído com foco em sofisticação visual, experiência do usuário (UX), performance e direcionamento rápido para agendamento via WhatsApp.
 
-🔗 **[Acesse o projeto online aqui]([https://github.io](https://joaoovittor.github.io/landing-harmonizacao/))**
+🔗 **[Acesse o projeto online aqui](https://github.io)**
 
 ---
 
