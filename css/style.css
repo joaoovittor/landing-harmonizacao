@@ -625,6 +625,9 @@ p {
 
 .hero__cta {
   margin-top: 1.35rem;
+  padding-inline: 1rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .hero__visual {
@@ -735,6 +738,8 @@ p {
 
   .hero__cta {
     margin-top: 1.6rem;
+    padding-inline: 1.5rem;
+    font-size: 0.98rem;
   }
 
   .hero__visual {
@@ -786,6 +791,18 @@ p {
 
   .procedure-card__title {
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__content {
+    padding-inline: 1rem;
+  }
+
+  .hero__cta {
+    gap: 0.3rem;
+    padding-inline: 0.7rem;
+    font-size: 0.68rem;
   }
 }
 
