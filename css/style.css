@@ -276,6 +276,51 @@ p {
   }
 }
 
+@media (max-width: 380px) {
+  .site-header {
+    gap: 0.25rem;
+  }
+
+  .brand {
+    gap: 0.25rem;
+  }
+
+  .brand__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand__name {
+    font-size: 1.3rem;
+  }
+
+  .brand__descriptor {
+    font-size: 0.45rem;
+  }
+
+  .site-header__cta {
+    min-height: 36px;
+    gap: 0.25rem;
+    padding: 0.5rem 0.55rem;
+    font-size: 0.58rem;
+  }
+
+  .site-header__cta .button__icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .menu-toggle {
+    width: 30px;
+    height: 34px;
+    flex-basis: 30px;
+  }
+
+  .menu-toggle__line {
+    width: 18px;
+  }
+}
+
 .clinic,
 .about {
   width: min(var(--container-width), calc(100% - 32px));
