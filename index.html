@@ -32,6 +32,7 @@
         <li class="site-nav__item"><a class="site-nav__link" href="#procedimentos">Procedimentos</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#clinica">Unidades</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#avaliacoes">Avaliações</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#faq">Dúvidas</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#sobre">Sobre Nós</a></li>
       </ul>
     </nav>
@@ -66,23 +67,39 @@
     </section>
 
     <section class="procedures" id="procedimentos" aria-labelledby="procedures-title">
-      <h2 class="section-title procedures__title" id="procedures-title">Procedimentos</h2>
+      <h2 class="section-title procedures__title" id="procedures-title">Nossos Procedimentos</h2>
       <div class="procedures__grid">
         <article class="procedure-card">
           <img class="procedure-card__icon" src="img/icons/vacina.png" alt="">
           <h3 class="procedure-card__title">Toxina Botulínica</h3>
+          <p class="procedure-card__description">Suaviza linhas de expressão com um plano pensado para cada rosto.</p>
+          <button class="procedure-card__trigger" type="button" data-treatment="toxina-botulinica" aria-haspopup="dialog" aria-controls="procedure-dialog" aria-label="Saiba mais sobre Toxina Botulínica">
+            Saiba mais <span aria-hidden="true">→</span>
+          </button>
         </article>
         <article class="procedure-card">
           <img class="procedure-card__icon" src="img/icons/rosto.png" alt="">
           <h3 class="procedure-card__title">Preenchimento Facial</h3>
+          <p class="procedure-card__description">Auxilia na reposição de volume e na definição dos contornos faciais.</p>
+          <button class="procedure-card__trigger" type="button" data-treatment="preenchimento-facial" aria-haspopup="dialog" aria-controls="procedure-dialog" aria-label="Saiba mais sobre Preenchimento Facial">
+            Saiba mais <span aria-hidden="true">→</span>
+          </button>
         </article>
         <article class="procedure-card">
           <img class="procedure-card__icon" src="img/icons/skin-layers.png" alt="">
           <h3 class="procedure-card__title">Bioestimuladores</h3>
+          <p class="procedure-card__description">Estimulam o colágeno e contribuem para a firmeza da pele.</p>
+          <button class="procedure-card__trigger" type="button" data-treatment="bioestimuladores" aria-haspopup="dialog" aria-controls="procedure-dialog" aria-label="Saiba mais sobre Bioestimuladores">
+            Saiba mais <span aria-hidden="true">→</span>
+          </button>
         </article>
         <article class="procedure-card">
           <img class="procedure-card__icon" src="img/icons/gota-de-agua.png" alt="">
           <h3 class="procedure-card__title">Limpeza de Pele</h3>
+          <p class="procedure-card__description">Uma rotina de cuidado para remover impurezas e renovar a pele.</p>
+          <button class="procedure-card__trigger" type="button" data-treatment="limpeza-de-pele" aria-haspopup="dialog" aria-controls="procedure-dialog" aria-label="Saiba mais sobre Limpeza de Pele">
+            Saiba mais <span aria-hidden="true">→</span>
+          </button>
         </article>
       </div>
     </section>
@@ -115,9 +132,9 @@
         <p class="eyebrow">Sobre Nós</p>
         <h2 class="section-title" id="about-title">Cuidando da sua autoestima com resultados naturais.</h2>
         <p class="about__description">Na Lumière, unimos ciência, estética e bem-estar para realçar o que há de melhor em você, com segurança, naturalidade e atendimento humanizado.</p>
-        <a class="button button--gold about__link" href="#clinica">
+        <button class="button button--gold about__link" type="button" aria-haspopup="dialog" aria-controls="clinic-story-dialog">
           <span>Conheça mais sobre nós <span aria-hidden="true">→</span></span>
-        </a>
+        </button>
       </div>
       <img class="about__image" src="img/clinicainterior.png" alt="Sala de atendimento acolhedora da clínica Lumière">
     </section>
@@ -154,7 +171,90 @@
         </article>
       </div>
     </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <header class="section-heading faq__heading">
+        <h2 class="section-title" id="faq-title">Perguntas Frequentes</h2>
+        <p class="section-heading__description">Informações para você conhecer melhor nossos atendimentos.</p>
+      </header>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary class="faq__question">Como faço para agendar uma avaliação?</summary>
+          <p class="faq__answer">Entre em contato pelo WhatsApp. Nossa equipe ajuda você a encontrar um horário disponível.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">Como descubro qual procedimento é indicado para mim?</summary>
+          <p class="faq__answer">A indicação depende de uma avaliação individual, que considera seus objetivos e as necessidades da sua pele.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">Quais procedimentos são oferecidos?</summary>
+          <p class="faq__answer">A clínica oferece toxina botulínica, preenchimento facial, bioestimuladores e limpeza de pele. A disponibilidade e indicação são confirmadas na avaliação.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">Onde fica a clínica e quais são os horários?</summary>
+          <p class="faq__answer">Estamos na Av. Nossa Senhora das Graças, 321, em Ponte Nova - MG. Atendemos de segunda a sexta, das 08h às 19h, e aos sábados, das 08h às 13h.</p>
+        </details>
+      </div>
+    </section>
   </main>
+
+  <dialog class="clinic-dialog" id="clinic-story-dialog" aria-labelledby="clinic-dialog-title">
+    <div class="clinic-dialog__content">
+      <button class="clinic-dialog__close" type="button" aria-label="Fechar apresentação da clínica">
+        <span aria-hidden="true">×</span>
+      </button>
+      <p class="eyebrow clinic-dialog__eyebrow">Lumière • Ponte Nova - MG</p>
+      <h2 class="section-title clinic-dialog__title" id="clinic-dialog-title">Cuidado, ciência e bem-estar em cada detalhe</h2>
+      <p class="clinic-dialog__intro">A Lumière nasceu com o propósito de unir estética e bem-estar em um espaço acolhedor, com atendimento humanizado e foco em resultados naturais.</p>
+
+      <div class="clinic-dialog__sections">
+        <section class="clinic-dialog__section">
+          <h3>Nossa história</h3>
+          <p>Em Ponte Nova, construímos um ambiente para que cada pessoa se sinta ouvida e segura ao cuidar de si. Cada jornada começa com acolhimento e uma conversa sobre objetivos e necessidades.</p>
+        </section>
+        <section class="clinic-dialog__section">
+          <h3>Nossos diferenciais</h3>
+          <p>Avaliação individual, comunicação clara e um plano de cuidado pensado para cada pessoa — sem fórmulas prontas ou promessas iguais para todos.</p>
+        </section>
+        <section class="clinic-dialog__section">
+          <h3>Segurança dos protocolos</h3>
+          <p>A segurança vem antes do procedimento: as indicações consideram a avaliação e as necessidades individuais. Explicamos as etapas e os cuidados para que você possa decidir com tranquilidade.</p>
+        </section>
+      </div>
+
+      <a class="button button--gold clinic-dialog__cta" href="https://wa.me/5531984519234?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Lumi%C3%A8re." target="_blank" rel="noopener noreferrer">
+        Agendar avaliação pelo WhatsApp
+      </a>
+    </div>
+  </dialog>
+
+  <dialog class="procedure-dialog" id="procedure-dialog" aria-labelledby="procedure-dialog-title">
+    <div class="procedure-dialog__content">
+      <button class="clinic-dialog__close" type="button" aria-label="Fechar detalhes do procedimento">
+        <span aria-hidden="true">×</span>
+      </button>
+      <p class="eyebrow procedure-dialog__eyebrow">Procedimento Lumière</p>
+      <h2 class="section-title procedure-dialog__title" id="procedure-dialog-title">Detalhes do procedimento</h2>
+      <p class="procedure-dialog__description" id="procedure-dialog-description"></p>
+      <dl class="procedure-dialog__metadata">
+        <div>
+          <dt>Indicação</dt>
+          <dd id="procedure-dialog-indication"></dd>
+        </div>
+        <div>
+          <dt>Duração da sessão</dt>
+          <dd id="procedure-dialog-duration"></dd>
+        </div>
+        <div>
+          <dt>Recuperação</dt>
+          <dd id="procedure-dialog-recovery"></dd>
+        </div>
+      </dl>
+      <a class="button button--gold procedure-dialog__cta" id="procedure-dialog-cta" href="#" target="_blank" rel="noopener noreferrer">
+        Agendar avaliação
+      </a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="site-footer__main">
@@ -180,8 +280,8 @@
               </a>
             </li>
             <li>
-              <span class="social-links__item" role="img" aria-label="E-mail">
-                <span class="social-links__email-icon" aria-hidden="true">✉</span>
+              <span class="social-links__item" role="img" aria-label="Facebook">
+                <img class="social-links__icon" src="img/icons/facebook.png" alt="">
               </span>
             </li>
           </ul>

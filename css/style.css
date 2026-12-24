@@ -32,6 +32,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: 78px;
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -41,6 +42,27 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 760px) {
+  body {
+    padding-top: 90px;
+  }
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -48,6 +70,7 @@ img {
 
 a {
   color: inherit;
+  cursor: pointer;
   text-decoration: none;
 }
 
@@ -130,7 +153,9 @@ p {
 }
 
 .site-header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 50%;
   z-index: 5;
   display: flex;
   width: min(var(--container-width), calc(100% - 32px));
@@ -140,6 +165,9 @@ p {
   gap: 0;
   margin-inline: auto;
   background: var(--color-background);
+  box-shadow: 0 4px 18px rgba(31, 28, 26, 0.06);
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
 }
 
 .brand {
@@ -196,6 +224,22 @@ p {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition-standard), background-color var(--transition-standard);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  background-color: rgba(184, 142, 74, 0.12);
+  color: var(--color-primary-hover);
 }
 
 .site-header__cta {
@@ -274,18 +318,11 @@ p {
   .site-nav__list {
     flex-direction: row;
     align-items: center;
-    gap: clamp(1.5rem, 3vw, 2.8rem);
+    gap: clamp(0.75rem, 1.4vw, 1.25rem);
   }
 
   .site-nav__link {
-    color: var(--color-text);
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: color var(--transition-standard);
-  }
-
-  .site-nav__link:hover {
-    color: var(--color-primary-hover);
+    padding: 0.35rem 0.3rem;
   }
 
   .site-header__cta {
@@ -474,7 +511,7 @@ p {
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
-  margin-top: 3.5rem;
+  margin-top: calc(3.5rem + 50px);
 }
 
 .about__content {
@@ -504,6 +541,7 @@ p {
   min-height: 38px;
   margin-top: 0.9rem;
   padding: 0.6rem 0.9rem;
+  cursor: pointer;
   font-size: 0.76rem;
 }
 
@@ -576,7 +614,7 @@ p {
   .about {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(3rem, 7vw, 7rem);
-    margin-top: 4rem;
+    margin-top: calc(4rem + 50px);
   }
 
   .eyebrow {
@@ -617,6 +655,12 @@ p {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -685,7 +729,9 @@ p {
   overflow: hidden;
   border-radius: 0 0 18px 18px;
   background: #E8D7C2;
-  box-shadow: 0 12px 28px rgba(47, 35, 22, 0.14);
+  box-shadow:
+    -16px 0 30px rgba(47, 35, 22, 0.14),
+    0 12px 28px rgba(47, 35, 22, 0.14);
 }
 
 .hero__image {
@@ -726,19 +772,49 @@ p {
 }
 
 .procedure-card {
+  position: relative;
   display: flex;
-  min-height: 122px;
+  min-height: 200px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 1rem 0.65rem;
+  padding: 1rem 0.65rem 2.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
   text-align: center;
   transition: box-shadow var(--transition-standard), transform var(--transition-standard);
+}
+
+.procedure-card__trigger {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding: 0.7rem 0.5rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--transition-standard);
+}
+
+.procedure-card__trigger:hover {
+  color: var(--color-text);
+}
+
+.procedure-card__trigger:hover span,
+.procedure-card__trigger:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .procedure-card:hover {
@@ -754,9 +830,16 @@ p {
 
 .procedure-card__title {
   max-width: 18ch;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.25;
+}
+
+.procedure-card__description {
+  max-width: 30ch;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 
 @media (min-width: 1024px) {
@@ -814,22 +897,13 @@ p {
     margin-top: 2rem;
   }
 
-  .procedures__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-
   .procedures__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.2rem;
   }
 
   .procedure-card {
-    min-height: 142px;
+    min-height: 220px;
     gap: 0.75rem;
     padding: 1.2rem 0.8rem;
   }
@@ -842,16 +916,30 @@ p {
   .procedure-card__title {
     font-size: 0.9rem;
   }
+
+  .procedure-card__description {
+    font-size: 0.8rem;
+  }
 }
 
 @media (min-width: 760px) and (max-width: 1023px) {
   .hero__visual {
-    height: clamp(280px, 42vw, 420px);
-    border-radius: 18px;
+    display: none;
   }
 
   .hero__content {
+    padding-block: clamp(2rem, 4vw, 2.8rem);
     padding-inline: clamp(2rem, 8vw, 5rem);
+  }
+
+  .hero__title {
+    max-width: 24ch;
+    font-size: clamp(2.5rem, 5vw, 3rem);
+  }
+
+  .hero__description {
+    max-width: 38ch;
+    font-size: 1rem;
   }
 }
 
@@ -868,6 +956,10 @@ p {
 }
 
 @media (max-width: 759px) {
+  .hero__visual {
+    display: none;
+  }
+
   .clinic__content {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
@@ -882,6 +974,7 @@ p {
 }
 
 .reviews,
+.faq,
 .site-footer__main,
 .site-footer__bottom {
   width: min(var(--container-width), calc(100% - 32px));
@@ -895,6 +988,299 @@ p {
 
 .reviews__heading {
   margin-bottom: 1.2rem;
+}
+
+.faq {
+  margin-block: 3.5rem;
+}
+
+.faq__heading {
+  margin-bottom: 1.2rem;
+}
+
+.faq__list {
+  display: grid;
+  max-width: 900px;
+  gap: 0.75rem;
+  margin-inline: auto;
+}
+
+.faq__item {
+  interpolate-size: allow-keywords;
+  cursor: pointer;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--transition-standard),
+    box-shadow var(--transition-standard),
+    transform var(--transition-standard);
+}
+
+.faq__item:hover,
+.faq__item:focus-within {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.faq__item[open] {
+  border-color: var(--color-primary);
+}
+
+.faq__item::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 260ms ease,
+    content-visibility 260ms allow-discrete,
+    opacity 180ms ease;
+}
+
+.faq__item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.faq__item[open] .faq__question::after {
+  content: "-";
+}
+
+.faq__answer {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.clinic-dialog {
+  position: fixed;
+  width: min(680px, calc(100% - 32px));
+  max-height: min(88vh, 760px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: 0 28px 90px rgba(31, 28, 26, 0.3);
+}
+
+.procedure-dialog {
+  position: fixed;
+  width: min(560px, calc(100% - 32px));
+  max-height: min(88vh, 760px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: 0 28px 90px rgba(31, 28, 26, 0.3);
+}
+
+.procedure-dialog[open] {
+  animation: clinic-dialog-enter 220ms ease-out both;
+}
+
+.procedure-dialog::backdrop {
+  background: rgba(31, 28, 26, 0.56);
+  backdrop-filter: blur(5px);
+}
+
+.procedure-dialog__content {
+  position: relative;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.procedure-dialog__eyebrow {
+  margin: 0 3rem 0.5rem 0;
+}
+
+.procedure-dialog__title {
+  max-width: 18ch;
+  padding-right: 1rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.procedure-dialog__description {
+  margin-top: 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.procedure-dialog__metadata {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+}
+
+.procedure-dialog__metadata > div {
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--color-primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--color-surface);
+}
+
+.procedure-dialog__metadata dt {
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.procedure-dialog__metadata dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.procedure-dialog__cta {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1.4rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.clinic-dialog[open] {
+  animation: clinic-dialog-enter 220ms ease-out both;
+}
+
+.clinic-dialog::backdrop {
+  background: rgba(31, 28, 26, 0.56);
+  backdrop-filter: blur(5px);
+}
+
+.clinic-dialog[open]::backdrop {
+  animation: clinic-dialog-backdrop 220ms ease-out both;
+}
+
+.clinic-dialog__content {
+  position: relative;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.clinic-dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  padding: 0;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition:
+    background-color var(--transition-standard),
+    color var(--transition-standard),
+    transform var(--transition-standard);
+}
+
+.clinic-dialog__close span {
+  display: block;
+  transform: translateY(-1px);
+}
+
+.clinic-dialog__close:hover {
+  background: var(--color-primary);
+  color: var(--color-background);
+  transform: scale(1.05);
+}
+
+.clinic-dialog__eyebrow {
+  margin: 0 3rem 0.5rem 0;
+}
+
+.clinic-dialog__title {
+  max-width: 18ch;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.clinic-dialog__intro {
+  margin-top: 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.clinic-dialog__sections {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.clinic-dialog__section {
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-primary);
+}
+
+.clinic-dialog__section h3 {
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.clinic-dialog__section p {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.clinic-dialog__cta {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+@keyframes clinic-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes clinic-dialog-backdrop {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .reviews__grid {
@@ -1021,11 +1407,6 @@ p {
   filter: brightness(0) invert(1);
 }
 
-.social-links__email-icon {
-  font-size: 1.05rem;
-  line-height: 1;
-}
-
 .site-footer__map {
   display: none;
 }
@@ -1129,6 +1510,30 @@ p {
 
   .reviews__heading {
     margin-bottom: 1.5rem;
+  }
+
+  .faq {
+    margin-block: 4.5rem;
+  }
+
+  .faq__heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .faq__list {
+    gap: 1rem;
+  }
+
+  .faq__item {
+    padding: 1.2rem 1.4rem;
+  }
+
+  .faq__question {
+    font-size: 1rem;
+  }
+
+  .faq__answer {
+    font-size: 0.92rem;
   }
 
   .reviews__grid {
