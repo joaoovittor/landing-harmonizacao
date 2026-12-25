@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Realce sua beleza natural com estética avançada e harmonização facial em Ponte Nova e região. Agende sua avaliação na Lumière.">
   <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" type="image/png" href="img/icons/flor-de-lotus.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="img/mulher.webp" as="image" imagesrcset="img/mulher-480.webp 480w, img/mulher-800.webp 800w, img/mulher.webp 1672w" imagesizes="50vw" media="(min-width: 1024px)" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -62,7 +64,7 @@
       </div>
       <div class="hero__visual">
         <span class="hero__arc" aria-hidden="true"></span>
-        <img class="hero__image" src="img/mulher.png" alt="Mulher sorrindo, representando beleza natural e autoestima">
+        <img class="hero__image" src="img/mulher.webp" srcset="img/mulher-480.webp 480w, img/mulher-800.webp 800w, img/mulher.webp 1672w" sizes="50vw" alt="Mulher sorrindo, representando beleza natural e autoestima">
       </div>
     </section>
 
@@ -110,7 +112,7 @@
         <p class="section-heading__description">Um espaço moderno e acolhedor, preparado para o seu bem-estar.</p>
       </header>
       <div class="clinic__content">
-        <img class="clinic__image" src="img/fachada.png" alt="Fachada da clínica Lumière Estética Avançada em Ponte Nova">
+        <img class="clinic__image" src="img/fachada.webp" srcset="img/fachada-480.webp 480w, img/fachada-800.webp 800w, img/fachada.webp 1672w" sizes="(max-width: 759px) 100vw, 52vw" alt="Fachada da clínica Lumière Estética Avançada em Ponte Nova" loading="lazy" decoding="async">
         <div class="clinic__details">
           <address class="clinic__address">
             <img class="clinic__detail-icon" src="img/icons/local.png" alt="">
@@ -136,7 +138,7 @@
           <span>Conheça mais sobre nós <span aria-hidden="true">→</span></span>
         </button>
       </div>
-      <img class="about__image" src="img/clinicainterior.png" alt="Sala de atendimento acolhedora da clínica Lumière">
+      <img class="about__image" src="img/clinicainterior.webp" srcset="img/clinicainterior-480.webp 480w, img/clinicainterior-800.webp 800w, img/clinicainterior.webp 1672w" sizes="(max-width: 899px) 100vw, 46vw" alt="Sala de atendimento acolhedora da clínica Lumière" loading="lazy" decoding="async">
     </section>
 
     <section class="reviews" id="avaliacoes" aria-labelledby="reviews-title">
@@ -149,7 +151,7 @@
           <p class="review-card__rating" role="img" aria-label="5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></p>
           <blockquote class="review-card__quote">“Resultado incrível e atendimento maravilhoso! Super recomendo!”</blockquote>
           <div class="review-card__author">
-            <img class="review-card__avatar" src="img/avatar/mulher_1.png" alt="Foto de Carla Mendes">
+            <img class="review-card__avatar" src="img/avatar/mulher_1.webp" alt="Foto de Carla Mendes" loading="lazy" decoding="async">
             <p class="review-card__name">Carla Mendes</p>
           </div>
         </article>
@@ -157,7 +159,7 @@
           <p class="review-card__rating" role="img" aria-label="5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></p>
           <blockquote class="review-card__quote">“Profissionais atenciosos e um ambiente impecável.”</blockquote>
           <div class="review-card__author">
-            <img class="review-card__avatar" src="img/avatar/mulher2.png" alt="Foto de Juliana Souza">
+            <img class="review-card__avatar" src="img/avatar/mulher2.webp" alt="Foto de Juliana Souza" loading="lazy" decoding="async">
             <p class="review-card__name">Juliana Souza</p>
           </div>
         </article>
@@ -165,7 +167,7 @@
           <p class="review-card__rating" role="img" aria-label="5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></p>
           <blockquote class="review-card__quote">“Me senti ainda mais confiante com o resultado. Recomendo!”</blockquote>
           <div class="review-card__author">
-            <img class="review-card__avatar" src="img/avatar/homem.png" alt="Foto de Rafael Almeida">
+            <img class="review-card__avatar" src="img/avatar/homem.webp" alt="Foto de Rafael Almeida" loading="lazy" decoding="async">
             <p class="review-card__name">Rafael Almeida</p>
           </div>
         </article>
@@ -325,7 +327,14 @@
       </div>
 
       <a class="site-footer__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Nossa+Senhora+das+Gracas,+321+-+Ponte+Nova+-+MG" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
-        <img class="site-footer__map" src="img/mapa.png" alt="Mapa ilustrativo indicando a localização da clínica Lumière em Ponte Nova">
+        <img class="site-footer__map" src="img/mapa.webp" srcset="img/mapa-480.webp 480w, img/mapa-800.webp 800w, img/mapa.webp 1672w" sizes="(max-width: 759px) 100vw, 420px" alt="Mapa ilustrativo indicando a localização da clínica Lumière em Ponte Nova" loading="lazy" decoding="async">
+        <span class="site-footer__map-cta" aria-hidden="true">
+          <svg class="site-footer__map-cta-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>
+          <span>Ver no Google Maps</span>
+        </span>
       </a>
 
       <section class="site-footer__clinic" aria-labelledby="footer-clinic-title">

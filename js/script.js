@@ -93,40 +93,67 @@ const revealElements = document.querySelectorAll(
   ".hero, .procedures, .clinic, .about, .reviews, .faq, .site-footer__main"
 );
 
-revealElements.forEach((element) => {
-  element.classList.add("scroll-reveal");
+if ("IntersectionObserver" in window) {
+  let previousScrollY = window.scrollY;
+  let scrollDirection = 0;
+  let isInitialObservation = true;
+  const intersectingElements = new Set();
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          intersectingElements.add(entry.target);
+        } else {
+          intersectingElements.delete(entry.target);
+        }
+      });
 
-  if (element.getBoundingClientRect().top <= window.innerHeight * 0.82) {
-    element.classList.add("is-visible");
-  }
-});
-
-let previousScrollY = window.scrollY;
-
-window.addEventListener(
-  "scroll",
-  () => {
-    const currentScrollY = window.scrollY;
-    const scrollingDown = currentScrollY > previousScrollY;
-    previousScrollY = currentScrollY;
-
-    if (!scrollingDown) {
-      return;
-    }
-
-    const revealLine = window.innerHeight * 0.82;
-
-    revealElements.forEach((element) => {
-      if (
-        !element.classList.contains("is-visible") &&
-        element.getBoundingClientRect().top <= revealLine
-      ) {
-        element.classList.add("is-visible");
+      if (isInitialObservation || scrollDirection > 0) {
+        intersectingElements.forEach((element) => {
+          element.classList.add("is-visible");
+          revealObserver.unobserve(element);
+          intersectingElements.delete(element);
+        });
       }
-    });
-  },
-  { passive: true }
-);
+
+      isInitialObservation = false;
+    },
+    { rootMargin: "0px 0px -18% 0px" }
+  );
+
+  revealElements.forEach((element) => {
+    element.classList.add("scroll-reveal");
+    revealObserver.observe(element);
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const currentScrollY = window.scrollY;
+      scrollDirection =
+        currentScrollY > previousScrollY
+          ? 1
+          : currentScrollY < previousScrollY
+            ? -1
+            : scrollDirection;
+      previousScrollY = currentScrollY;
+
+      if (scrollDirection > 0) {
+        intersectingElements.forEach((element) => {
+          element.classList.add("is-visible");
+          revealObserver.unobserve(element);
+          intersectingElements.delete(element);
+        });
+      }
+    },
+    { passive: true }
+  );
+} else {
+  revealElements.forEach((element) => {
+    element.classList.add("scroll-reveal");
+    element.classList.add("is-visible");
+  });
+}
 
 const procedureDetails = {
   "toxina-botulinica": {
