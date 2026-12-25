@@ -1,0 +1,10 @@
+{
+  "name": "lumiere-estetica-avancada",
+  "private": true,
+  "scripts": {
+    "build:css": "cleancss --inline all -O2 -o css/style.min.css css/style.css"
+  },
+  "devDependencies": {
+    "clean-css-cli": "5.6.3"
+  }
+}

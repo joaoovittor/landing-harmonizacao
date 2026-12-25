@@ -1,0 +1,312 @@
+.hero {
+  display: grid;
+  width: min(var(--container-width), calc(100% - 32px));
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+  border: 1px solid rgba(234, 227, 216, 0.65);
+  border-radius: 20px;
+  background: linear-gradient(110deg, #FBF7F1 0%, #F6EEE5 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.6rem, 6vw, 2.8rem) clamp(1.35rem, 6vw, 3.5rem);
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-badge);
+  color: var(--color-badge-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero__title {
+  max-width: 100%;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5.8vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.hero__description {
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.hero__cta {
+  margin-top: 1.35rem;
+  padding-inline: 1rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.hero__visual {
+  position: relative;
+  min-height: 250px;
+  height: clamp(250px, 70vw, 380px);
+  margin-top: 0;
+  overflow: hidden;
+  border-radius: 0 0 18px 18px;
+  background: #E8D7C2;
+  box-shadow:
+    -16px 0 30px rgba(47, 35, 22, 0.14),
+    0 12px 28px rgba(47, 35, 22, 0.14);
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 42%;
+}
+
+.hero__arc {
+  position: absolute;
+  z-index: 1;
+  top: -12%;
+  left: -18%;
+  width: 48%;
+  height: 126%;
+  border: 1.5px solid var(--color-primary);
+  border-left-color: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+.procedures {
+  width: min(var(--container-width), calc(100% - 32px));
+  margin: 2rem auto 0;
+}
+
+.procedures__title {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.procedures__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.procedure-card {
+  position: relative;
+  display: flex;
+  min-height: 200px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 0.65rem 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  transition: box-shadow var(--transition-standard), transform var(--transition-standard);
+}
+
+.procedure-card__trigger {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding: 0.7rem 0.5rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--transition-standard);
+}
+
+.procedure-card__trigger:hover {
+  color: var(--color-text);
+}
+
+.procedure-card__trigger span {
+  display: inline-block;
+  transition: transform var(--transition-standard);
+}
+
+.procedure-card__trigger:hover span,
+.procedure-card__trigger:focus-visible span {
+  transform: translateX(3px);
+}
+
+.procedure-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.procedure-card__icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.procedure-card__title {
+  max-width: 18ch;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.procedure-card__description {
+  max-width: 30ch;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: clamp(430px, 36vw, 520px);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    column-gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .hero__content {
+    justify-content: center;
+    padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  }
+
+  .hero__badge {
+    margin-bottom: 1.25rem;
+    font-size: 0.84rem;
+  }
+
+  .hero__title {
+    max-width: 24ch;
+    font-size: clamp(2.5rem, 3.8vw, 3.7rem);
+  }
+
+  .hero__description {
+    margin-top: 1.25rem;
+    font-size: 1.08rem;
+  }
+
+  .hero__cta {
+    margin-top: 1.6rem;
+    padding-inline: 1.5rem;
+    font-size: 0.98rem;
+  }
+
+  .hero__visual {
+    height: auto;
+    min-height: 430px;
+    border-radius: 0 19px 19px 0;
+  }
+
+  .hero__image {
+    object-position: 60% 40%;
+  }
+
+  .hero__arc {
+    top: -8%;
+    left: -17%;
+    width: 46%;
+    height: 116%;
+    border-width: 2px;
+  }
+
+  .procedures {
+    margin-top: 2rem;
+  }
+
+  .procedures__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .procedure-card {
+    min-height: 220px;
+    gap: 0.75rem;
+    padding: 1.2rem 0.8rem;
+  }
+
+  .procedure-card__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .procedure-card__title {
+    font-size: 0.9rem;
+  }
+
+  .procedure-card__description {
+    font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1023px) {
+  .hero__visual {
+    display: none;
+  }
+
+  .hero__content {
+    padding-block: clamp(2rem, 4vw, 2.8rem);
+    padding-inline: clamp(2rem, 8vw, 5rem);
+  }
+
+  .hero__title {
+    max-width: 24ch;
+    font-size: clamp(2.5rem, 5vw, 3rem);
+  }
+
+  .hero__description {
+    max-width: 38ch;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__content {
+    padding-inline: 1rem;
+  }
+
+  .hero__cta {
+    gap: 0.3rem;
+    padding-inline: 0.7rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 759px) {
+  .hero__visual {
+    display: none;
+  }
+
+  .clinic__content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .clinic__image {
+    min-height: 0;
+    max-height: 240px;
+    aspect-ratio: 1.55;
+    border-radius: 32px 14px 32px 14px;
+  }
+}
