@@ -178,22 +178,54 @@
         <p class="section-heading__description">Informações para você conhecer melhor nossos atendimentos.</p>
       </header>
       <div class="faq__list">
-        <details class="faq__item">
-          <summary class="faq__question">Como faço para agendar uma avaliação?</summary>
-          <p class="faq__answer">Entre em contato pelo WhatsApp. Nossa equipe ajuda você a encontrar um horário disponível.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Como descubro qual procedimento é indicado para mim?</summary>
-          <p class="faq__answer">A indicação depende de uma avaliação individual, que considera seus objetivos e as necessidades da sua pele.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Quais procedimentos são oferecidos?</summary>
-          <p class="faq__answer">A clínica oferece toxina botulínica, preenchimento facial, bioestimuladores e limpeza de pele. A disponibilidade e indicação são confirmadas na avaliação.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Onde fica a clínica e quais são os horários?</summary>
-          <p class="faq__answer">Estamos na Av. Nossa Senhora das Graças, 321, em Ponte Nova - MG. Atendemos de segunda a sexta, das 08h às 19h, e aos sábados, das 08h às 13h.</p>
-        </details>
+        <article class="faq__item">
+          <h3 class="faq__question-wrap">
+            <button class="faq__question" id="faq-question-1" type="button" aria-expanded="false" aria-controls="faq-answer-1">
+              Como faço para agendar uma avaliação?
+            </button>
+          </h3>
+          <div class="faq__answer-panel" id="faq-answer-1" aria-labelledby="faq-question-1" aria-hidden="true" inert>
+            <div class="faq__answer-content">
+              <p class="faq__answer">Entre em contato pelo WhatsApp. Nossa equipe ajuda você a encontrar um horário disponível.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq__item">
+          <h3 class="faq__question-wrap">
+            <button class="faq__question" id="faq-question-2" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+              Como descubro qual procedimento é indicado para mim?
+            </button>
+          </h3>
+          <div class="faq__answer-panel" id="faq-answer-2" aria-labelledby="faq-question-2" aria-hidden="true" inert>
+            <div class="faq__answer-content">
+              <p class="faq__answer">A indicação depende de uma avaliação individual, que considera seus objetivos e as necessidades da sua pele.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq__item">
+          <h3 class="faq__question-wrap">
+            <button class="faq__question" id="faq-question-3" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+              Quais procedimentos são oferecidos?
+            </button>
+          </h3>
+          <div class="faq__answer-panel" id="faq-answer-3" aria-labelledby="faq-question-3" aria-hidden="true" inert>
+            <div class="faq__answer-content">
+              <p class="faq__answer">A clínica oferece toxina botulínica, preenchimento facial, bioestimuladores e limpeza de pele. A disponibilidade e indicação são confirmadas na avaliação.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq__item">
+          <h3 class="faq__question-wrap">
+            <button class="faq__question" id="faq-question-4" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+              Onde fica a clínica e quais são os horários?
+            </button>
+          </h3>
+          <div class="faq__answer-panel" id="faq-answer-4" aria-labelledby="faq-question-4" aria-hidden="true" inert>
+            <div class="faq__answer-content">
+              <p class="faq__answer">Estamos na Av. Nossa Senhora das Graças, 321, em Ponte Nova - MG. Atendemos de segunda a sexta, das 08h às 19h, e aos sábados, das 08h às 13h.</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -201,7 +233,9 @@
   <dialog class="clinic-dialog" id="clinic-story-dialog" aria-labelledby="clinic-dialog-title">
     <div class="clinic-dialog__content">
       <button class="clinic-dialog__close" type="button" aria-label="Fechar apresentação da clínica">
-        <span aria-hidden="true">×</span>
+        <svg class="clinic-dialog__close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="m4 4 8 8M12 4l-8 8"></path>
+        </svg>
       </button>
       <p class="eyebrow clinic-dialog__eyebrow">Lumière • Ponte Nova - MG</p>
       <h2 class="section-title clinic-dialog__title" id="clinic-dialog-title">Cuidado, ciência e bem-estar em cada detalhe</h2>
@@ -231,7 +265,9 @@
   <dialog class="procedure-dialog" id="procedure-dialog" aria-labelledby="procedure-dialog-title">
     <div class="procedure-dialog__content">
       <button class="clinic-dialog__close" type="button" aria-label="Fechar detalhes do procedimento">
-        <span aria-hidden="true">×</span>
+        <svg class="clinic-dialog__close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="m4 4 8 8M12 4l-8 8"></path>
+        </svg>
       </button>
       <p class="eyebrow procedure-dialog__eyebrow">Procedimento Lumière</p>
       <h2 class="section-title procedure-dialog__title" id="procedure-dialog-title">Detalhes do procedimento</h2>
@@ -288,7 +324,9 @@
         </nav>
       </div>
 
-      <img class="site-footer__map" src="img/mapa.png" alt="Mapa ilustrativo indicando a localização da clínica Lumière em Ponte Nova">
+      <a class="site-footer__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Nossa+Senhora+das+Gracas,+321+-+Ponte+Nova+-+MG" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
+        <img class="site-footer__map" src="img/mapa.png" alt="Mapa ilustrativo indicando a localização da clínica Lumière em Ponte Nova">
+      </a>
 
       <section class="site-footer__clinic" aria-labelledby="footer-clinic-title">
         <h2 class="site-footer__heading" id="footer-clinic-title">Nossa Clínica</h2>
@@ -300,13 +338,7 @@
     </div>
 
     <div class="site-footer__bottom">
-      <small class="site-footer__copyright">© 2025 Lumière Estética Avançada. Todos os direitos reservados.</small>
-      <nav class="legal-links" aria-label="Informações legais">
-        <ul class="legal-links__list">
-          <li><a class="legal-links__link" href="#politica-de-privacidade">Política de Privacidade</a></li>
-          <li><a class="legal-links__link" href="#termos-de-uso">Termos de Uso</a></li>
-        </ul>
-      </nav>
+      <small class="site-footer__copyright">© 2027 Lumière Estética Avançada. Todos os direitos reservados.</small>
     </div>
   </footer>
 

@@ -63,13 +63,29 @@ if (
   });
 }
 
-document.querySelectorAll(".faq__item").forEach((item) => {
-  item.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest(".faq__question")) {
+const faqItems = [...document.querySelectorAll(".faq__item")];
+
+const setFaqItemOpen = (activeItem, shouldOpen) => {
+  faqItems.forEach((item) => {
+    const question = item.querySelector(".faq__question");
+    const answer = item.querySelector(".faq__answer-panel");
+
+    if (!(question instanceof HTMLButtonElement) || !(answer instanceof HTMLElement)) {
+      console.error("Um item da seção de dúvidas está sem sua pergunta ou resposta vinculada.");
       return;
     }
 
-    item.open = !item.open;
+    const isOpen = item === activeItem && shouldOpen;
+    item.classList.toggle("is-open", isOpen);
+    question.setAttribute("aria-expanded", String(isOpen));
+    answer.setAttribute("aria-hidden", String(!isOpen));
+    answer.inert = !isOpen;
+  });
+};
+
+faqItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    setFaqItemOpen(item, !item.classList.contains("is-open"));
   });
 });
 
@@ -77,23 +93,40 @@ const revealElements = document.querySelectorAll(
   ".hero, .procedures, .clinic, .about, .reviews, .faq, .site-footer__main"
 );
 
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
-      });
-    },
-    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
-  );
+revealElements.forEach((element) => {
+  element.classList.add("scroll-reveal");
 
-  revealElements.forEach((element) => {
-    element.classList.add("scroll-reveal");
-    revealObserver.observe(element);
-  });
-} else {
-  revealElements.forEach((element) => element.classList.add("is-visible"));
-}
+  if (element.getBoundingClientRect().top <= window.innerHeight * 0.82) {
+    element.classList.add("is-visible");
+  }
+});
+
+let previousScrollY = window.scrollY;
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > previousScrollY;
+    previousScrollY = currentScrollY;
+
+    if (!scrollingDown) {
+      return;
+    }
+
+    const revealLine = window.innerHeight * 0.82;
+
+    revealElements.forEach((element) => {
+      if (
+        !element.classList.contains("is-visible") &&
+        element.getBoundingClientRect().top <= revealLine
+      ) {
+        element.classList.add("is-visible");
+      }
+    });
+  },
+  { passive: true }
+);
 
 const procedureDetails = {
   "toxina-botulinica": {
