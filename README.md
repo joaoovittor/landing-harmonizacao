@@ -1,76 +1,104 @@
-# ✨ Lumière - Estética Avançada & Harmonização Facial
+# Lumière — Estética Avançada
 
-Landing page de alta conversão desenvolvida para clínicas de estética e harmonização facial. O projeto foi construído com foco em sofisticação visual, experiência do usuário (UX), performance e direcionamento rápido para agendamento via WhatsApp.
+Landing page responsiva para a clínica Lumière, com foco em apresentar os procedimentos, transmitir confiança e facilitar o agendamento pelo WhatsApp.
 
-🔗 **[Acesse o projeto online aqui](https://github.io)**
+🔗 **[Acesse o projeto online](https://joaoovittor.github.io/landing-harmonizacao/)**
 
----
+## Funcionalidades
 
-## 🎯 Objetivo do Projeto
+- Navegação fixa e responsiva, com menu animado em telas menores.
+- Apresentação da clínica, endereço, horário de atendimento e links para o WhatsApp e Google Maps.
+- Cards de quatro procedimentos com modal de detalhes e link de agendamento personalizado.
+- Modal institucional com informações sobre a clínica e seus protocolos.
+- FAQ em que apenas uma resposta fica aberta por vez.
+- Avaliações demonstrativas — substitua por depoimentos autorizados antes de usar em produção.
+- Animações de entrada ao rolar a página, respeitando a preferência por movimento reduzido.
+- Imagens responsivas em WebP e carregamento tardio para conteúdo fora da área inicial.
 
-Este modelo faz parte do meu portfólio de desenvolvimento Front-End freelancer (`@vitordevstudio`). Ele foi pensado para transmitir confiança, elegância e naturalidade — fatores decisivos no setor de estética — enquanto conduz o visitante de forma intuitiva até o agendamento de avaliação pelo WhatsApp.
+## Tecnologias
 
-## ✨ Funcionalidades e Seções
+- HTML semântico.
+- CSS responsivo, organizado em módulos e minificado com CleanCSS.
+- JavaScript nativo organizado em módulos ES, sem bundler.
 
-- **Header Sticky e Responsivo:** Navegação fluida entre as seções, botão de destaque para agendamento e menu adaptável para dispositivos móveis.
-- **Hero Section Sofisticada:** Chamada principal persuasiva acompanhada de destaque visual em arco dourado e CTA direto para o WhatsApp.
-- **Catálogo de Procedimentos:** Grid elegante apresentando os 4 carros-chefes da clínica (Toxina Botulínica, Preenchimento Facial, Bioestimuladores e Limpeza de Pele).
-- **Nossa Clínica (Localização e Horários):** Fachada da clínica, endereço em Ponte Nova - MG, horário de atendimento e botão direto para o Google Maps.
-- **Sobre Nós:** Apresentação institucional destacando ciência, estética, bem-estar e atendimento humanizado.
-- **Prova Social Demonstrativa:** Avaliações de pacientes com classificação por estrelas e fotos ilustrativas (substituir por depoimentos autorizados antes de publicar em produção).
-- **Rodapé Completo e Conversão Contínua:** Mapa ilustrativo de localização, informações de contato e botão flutuante do WhatsApp sempre acessível no canto inferior direito.
+## Estrutura
 
-## 🛠️ Tecnologias Utilizadas
-
-- **HTML5:** Estruturação semântica e otimizada para SEO local.
-- **CSS3:** Estilização pura utilizando variáveis (`:root`), Flexbox, CSS Grid e abordagem **Mobile First**.
-- **CleanCSS:** Consolida e minifica os arquivos CSS em uma única folha para produção.
-- **JavaScript (Vanilla):** Módulos para interatividade do menu mobile, animações suaves de entrada e helpers de interface.
-
-## 🎨 Identidade Visual
-
-- **Creme / Off-White:** `#FAF8F5` (Fundo principal acolhedor, leveza e limpeza visual)
-- **Dourado Bronze:** `#B88E4A` (Sofisticação, estética premium e destaques de conversão)
-- **Café / Grafite Escuro:** `#1F1C1A` (Contraste tipográfico, elegância e autoridade)
-
-## ✒️ Créditos dos Ícones
-
-Os ícones utilizados na interface foram obtidos através do [Flaticon](https://www.flaticon.com/) com atribuição aos respectivos autores:
-
-- Ícones por [Vector Stall](https://flaticon.com), via Flaticon.
-- Ícones por [Swifticons](https://flaticon.com), via Flaticon.
-- Ícones por [Magnific](https://www.flaticon.com/authors/magnific), via Flaticon.
-- Ícones por [istar_design_bureau](https://flaticon.com), via Flaticon.
-- Ícones por [Prosymbols Premium](https://flaticon.com), via Flaticon.
-- Ícones por [Karacis](https://flaticon.com), via Flaticon.
-
-## 🚀 Como rodar o projeto localmente
-
-1. Clone este repositório:
-   ```bash
-   git clone https://github.com
-   ```
-2. Acesse a pasta do projeto:
-   ```bash
-   cd landing-harmonizacao
-   ```
-3. Inicie um servidor local na pasta do projeto (por exemplo, com a extensão **Live Server** no VS Code ou `python -m http.server 8000`).
-4. Abra a URL informada pelo servidor. Com o comando Python acima, acesse `http://localhost:8000`. Como o projeto usa módulos JavaScript, não abra o `index.html` diretamente via `file://`.
-
-## 🧰 Build do CSS
-
-Os estilos-fonte ficam separados e são reunidos por `css/main.css`. Para regenerar a folha minificada depois de editar os estilos:
-
-É necessário ter Node.js e npm instalados.
-
-```bash
-npm install
-npm run build:css
+```text
+.
+├── css/
+│   ├── modules/
+│   │   ├── base.css
+│   │   ├── clinic-about.css
+│   │   ├── footer.css
+│   │   ├── header.css
+│   │   ├── hero-procedures.css
+│   │   └── reviews-faq-dialogs.css
+│   ├── style.css
+│   └── style.min.css
+├── img/
+│   ├── avatar/
+│   └── icons/
+├── js/
+│   ├── modules/
+│   │   ├── clinic-story-dialog.js
+│   │   ├── faq.js
+│   │   ├── navigation.js
+│   │   ├── procedures.js
+│   │   └── scroll-reveal.js
+│   └── module.js
+├── index.html
+├── package.json
+└── README.md
 ```
 
-O HTML carrega `css/site.min.css`, gerado pelo comando acima.
+`css/style.css` é o arquivo de entrada dos estilos-fonte e mantém os `@import` na ordem da cascata. O HTML carrega `css/style.min.css`, gerado a partir desses módulos. `js/module.js` importa os módulos de interação usados pela página.
 
----
+## Requisitos
 
-Desenvolvido por **[João Vitor]** — _Desenvolvedor Front-End Freelancer_  
-[LinkedIn](https://www.linkedin.com/in/joaoovittor/) | [WhatsApp](https://wa.me/5531984519234)
+- Node.js e npm para gerar o CSS minificado.
+- Python 3 ou outra ferramenta de servidor HTTP para executar a página localmente.
+
+## Executar localmente
+
+```bash
+git clone https://github.com/joaoovittor/landing-harmonizacao.git
+cd landing-harmonizacao
+npm install
+npm run build:css
+python -m http.server 8000
+```
+
+Abra `http://localhost:8000`. Como a página usa módulos JavaScript, execute-a por um servidor HTTP; abrir `index.html` diretamente via `file://` pode impedir o carregamento dos módulos.
+
+## Atualizar os estilos
+
+1. Edite ou crie arquivos em `css/modules/`.
+2. Registre cada arquivo na ordem correta em `css/style.css`.
+3. Execute `npm run build:css` para atualizar `css/style.min.css`.
+
+Não edite `css/style.min.css` manualmente: ele é um artefato gerado e é o arquivo carregado pelo HTML.
+
+Para adicionar uma interação, crie ou edite o módulo correspondente em `js/modules/` e importe-o em `js/module.js`. O JavaScript é carregado diretamente pelo navegador e não precisa de etapa de build.
+
+## Identidade visual
+
+- Creme: `#FAF8F5`
+- Dourado: `#B88E4A`
+- Texto escuro: `#1F1C1A`
+
+## Créditos dos ícones
+
+Os ícones utilizados na interface foram obtidos através do [Flaticon](https://www.flaticon.com/), com atribuição aos respectivos autores:
+
+- [Vector Stall](https://flaticon.com)
+- [Swifticons](https://flaticon.com)
+- [Magnific](https://www.flaticon.com/authors/magnific)
+- [istar_design_bureau](https://flaticon.com)
+- [Prosymbols Premium](https://flaticon.com)
+- [Karacis](https://flaticon.com)
+
+## Contato
+
+Desenvolvido por **João Vitor**, desenvolvedor Front-End freelancer.
+
+[LinkedIn](https://www.linkedin.com/in/joaoovittor/) · [WhatsApp](https://wa.me/5531984519234)
